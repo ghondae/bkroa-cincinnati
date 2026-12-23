@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bhutanese Kirat Rai Organzition of America </title>
+        <meta name="description" content="Halden Group helps organizations plan, build and run the systems they depend on.">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+    <body>
+        <nav class="navbar">
+              <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="contact.html">Contact Us </a></li>
+                <li><a class="active" href="form.html">Form</a></li>
+            </ul>
+
+            <a class="logo" href="#home">
+                <img src="logo.png" alt="BKROA logo">
+            </a>
+        </nav>
+        <div class="form-card">
+            <h1>Household Information</h1>
+            <p class="subtitle">Please enter the head of household and any additional members.</p>
+
+            <!-- Replace action URL with Web3Forms, Formspree, or your Cloudflare Worker endpoint -->
+            <form id="householdForm" action="https://web3forms.com" method="POST">
+            <!-- If using Web3Forms, paste your free access key below -->
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+            <input type="hidden" name="subject" value="New Household Form Submission" />
+
+            <div class="form-group">
+                <label for="headName">Head of Household Full Name *</label>
+                <input type="text" id="headName" name="head_of_household" placeholder="Jane Doe" required />
+            </div>
+
+            <div class="form-group">
+                <label for="address">Street Address *</label>
+                <textarea id="address" name="address" rows="3" placeholder="123 Main St, Apt 4B&#10;City, State, ZIP" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Other People in Household</label>
+                <div id="membersContainer">
+                <div class="member-row">
+                    <input type="text" name="household_members[]" placeholder="Member full name (and age/relationship)" />
+                </div>
+                </div>
+                <button type="button" class="btn-add" onclick="addMember()">+ Add Another Person</button>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Submit Form</button>
+            <div id="statusMsg" class="status-msg"></div>
+            </form>
+        </div>
+    </body>
+</html>
