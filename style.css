@@ -1,0 +1,102 @@
+:root {
+    --bar: #ffffff;
+
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* menu left, logo right */
+  align-items: center;            /* centers the logo vertically */
+  background-color: var(--bar);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 10px;
+  display: flex;                  /* replaces the float */
+}
+
+.navbar ul li a {
+  display: block;
+  color: rgb(71, 71, 71);
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar ul li a:hover {
+  background-color: #dbdbdb;
+}
+
+.navbar ul li a.active {
+  background-color: #ddbd08;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  padding: 4px 16px;
+}
+
+.logo img {
+  height: 50px;   /* change this number to make the logo bigger or smaller */
+  width: auto;    /* keeps the proportions */
+  display: block;
+}
+
+.intro {
+  padding: 40px 20px 24px;
+  text-align: center;
+  background-color: var(--bar);
+  background-image: url("home-image.jpg");
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  max-width: 20ch;
+  margin: 0 auto 10px;
+}
+
+.intro h2 {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+}
+.intro h1,
+.intro h2 {
+    color: #2b2a2a;
+}
+
+.hero {
+  width: 100%;             /* was: min(1100px, 92%) */
+  margin: 0;               /* was: 0 auto 40px */
+  border-radius: 0;        /* was: 16px; rounded corners look odd edge to edge */
+  overflow: hidden;
+}
+
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;                  /* larger = softer, longer fade */
+  background: linear-gradient(to bottom, var(--bar), transparent);
+  z-index: 1;
+  pointer-events: none;           /* keeps the image clickable and selectable */
+}
+
+body{
+    margin: 0%;
+}
